@@ -1,9 +1,10 @@
 name: Test parse_proteinbase.py in Conda Environment
 
-on: [push]
+on:
+  workflow_dispatch:
 
 jobs:
-  test-conda:
+  test-parse:
     runs-on: ubuntu-latest
 
     steps:
