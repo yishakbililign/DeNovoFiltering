@@ -168,9 +168,24 @@ python scripts/analyze_structures.py -i data/structures/nipah/ -o data/processed
 usage: run_boltz.sh <config_file> <output_dir> <gpu>  
 ```
 
-`run_boltz.sh` will run a Boltz2 prediction on a GPU for a configuration `yaml` file and output the results to `output_dir`. Requires `boltz-image` Docker container to be built (see: [Configuration](#configuration)). Example configuration files can be found in `boltz/config/` with respective outputs in `boltz/results/` (see: [Boltz](#boltz)).
+`boltz/run_boltz.sh` will run a Boltz2 prediction on a GPU for a configuration `yaml` file and output the results to `output_dir`. Requires `boltz-image` Docker container to be built (see: [Configuration](#configuration)). Example configuration files can be found in `boltz/config/` with respective outputs in `boltz/results/` (see: [Boltz](#boltz)):
 
-MSAs for the targets used in this project are available in `boltz/msa/output`, generated using [MMSeqs2](https://github.com/soedinglab/mmseqs2) with the [UniRef100 database](https://www.uniprot.org/uniref). These can be reproduced by first creating the search database using `build_db.sh` (**WARNING: Creating this database locally requires over 2TB of disk space**) followed by `generate_msa.sh`. Both require Docker to pull and run MMSeqs2 through the `ghcr.io/soedinglab/mmseqs2:latest` container. 
+MSAs for the targets used in this project are available in `boltz/msa/output`, generated using [MMSeqs2](https://github.com/soedinglab/mmseqs2) with the [UniRef100 database](https://www.uniprot.org/uniref). These can be reproduced by first creating the search database using `build_db.sh` (**WARNING: Creating this database locally requires over 2TB of disk space**) followed by `generate_msa.sh`. Both require Docker to pull and run MMSeqs2 through the `ghcr.io/soedinglab/mmseqs2:latest` container.
 
+### Compiling Boltz2 Prediction Results
 
+```bash
+usage: read_boltz.py [-h] --input DIR --output FILE [--copy DIR]
+```
 
+| Flag | Type | Required | Default | Description |
+|------|------|----------|---------|-------------|
+| `-i`, `--input` | str | ✅ | — | Directory containing Boltz prediction output |
+| `-o`, `--output` | str | ✅ | — | Output path for compiled CSV |
+| `-c`, `--copy` | str | ❌ | — | Directory to copy output CIF files |
+
+`scripts/read_boltz.py` can be used to compile & calculate confidence metrics for Boltz2 predictions. This uses code from the [Adaptyv Bio Nipah competition](https://github.com/adaptyvbio/nipah_ipsae_pipeline) for calculating ipSAE & LIS (see: `utils/ipsae.py`). Example results can be compiled to `data/processed/full/full_binder_confidence_metrics.csv` with the structures copied to `data/structures/full/` using the following command:
+
+```bash
+python scripts/read_boltz.py -i boltz/results -o data/processed/full/full_binder_confidence_metrics.csv -c data/structures/full/
+```
