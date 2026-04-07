@@ -1,0 +1,27 @@
+name: Test Docker Container Build & run_boltz.sh Script
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  test-boltz:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        
+      - name: Build Docker image
+        working-directory: boltz
+        run: docker build -t boltz-image .
+
+      - name: Make run_boltz.sh executable
+        working-directory: boltz
+        run: chmod +x run_boltz.sh
+
+      - name: Test run_boltz.sh on CPU
+        working-directory: boltz
+        run: |
+          ./run_boltz.sh \
+          config/config_deep-orca-opal.yaml \
+          results
