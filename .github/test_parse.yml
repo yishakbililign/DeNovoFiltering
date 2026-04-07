@@ -1,0 +1,37 @@
+name: Test parse_proteinbase.py in Conda Environment
+
+on: [push]
+
+jobs:
+  test-conda:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: 3.11
+
+      - name: Create environment from environment.yml
+        run: |
+          conda env create -f environment.yml -n my_env -y
+          
+      - name: Parse Proteinbase collection in environment
+        shell: bash -l {0}
+        run: |
+          conda activate my_env
+          python scripts/parse_proteinbase.py \
+            -i data/proteinbase_collection_full_28_01_2026.csv \
+            -o test_output.csv
+            
+      - name: Load the CSV and check that it is complete
+        run: |
+          conda run -n my_env python -c "import pandas as pd; \
+          original = pd.read_csv('data/proteinbase_collection_full_28_01_2026.csv'); \
+          processed = pd.read_csv('test_output.csv'); \
+          assert len(original) == len(processed); \
+          assert processed['id'].notna().all();"
