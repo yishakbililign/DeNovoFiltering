@@ -165,10 +165,10 @@ python scripts/analyze_structures.py -i data/structures/nipah/ -o data/processed
 ### Boltz2 Structure Prediction
 
 ```bash
-usage: run_boltz.sh <config_file> <output_dir> <gpu>  
+usage: run_boltz.sh <config_file> <output_dir> [gpu]  
 ```
 
-`boltz/run_boltz.sh` will run a Boltz2 prediction on a GPU for a configuration `yaml` file and output the results to `output_dir`. Requires `boltz-image` Docker container to be built (see: [Configuration](#configuration)). Example configuration files can be found in `boltz/config/` with respective outputs in `boltz/results/` (see: [Boltz](#boltz)):
+`boltz/run_boltz.sh` will run a Boltz2 prediction for a configuration `yaml` file and output the results to `output_dir`. Can optionally run on a GPU, if available, by specifiying the device. Requires `boltz-image` Docker container to be built (see: [Configuration](#configuration)). Example configuration files can be found in `boltz/config/` with respective outputs in `boltz/results/` (see: [Boltz](#boltz)).
 
 MSAs for the targets used in this project are available in `boltz/msa/output`, generated using [MMSeqs2](https://github.com/soedinglab/mmseqs2) with the [UniRef100 database](https://www.uniprot.org/uniref). These can be reproduced by first creating the search database using `build_db.sh` (**WARNING: Creating this database locally requires over 2TB of disk space**) followed by `generate_msa.sh`. Both require Docker to pull and run MMSeqs2 through the `ghcr.io/soedinglab/mmseqs2:latest` container.
 
