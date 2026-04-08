@@ -136,6 +136,7 @@ These values are **stochastic and non-deterministic** and may vary between infer
 
 | Column | Example | Source | Type | Category | Description |
 |------|---------------------------|--------|------|----------|-------------|
+| boltz2_structure_prediction | CIF URL | Proteinbase | string | Protein Structure | Link to Boltz2-predicted complex structure |
 | boltz2_plddt | 0.8095 | Proteinbase | float | ML Prediction | Mean per-residue confidence score (pLDDT-like) |
 | boltz2_pdockq | 0.0183 | Proteinbase | float | ML Prediction | Predicted DockQ score estimating docking quality |
 | boltz2_pdockq2 | 0.0073 | Proteinbase | float | ML Prediction | Alternative DockQ-style docking confidence |
