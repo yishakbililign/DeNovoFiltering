@@ -127,7 +127,7 @@
 
 ---
 
-## Boltz2 Metrics (Stochastic ML Outputs)
+## Boltz2 Metrics
 
 The following metrics are produced by the Boltz2 probabilistic structure and docking model either from Proteinbase for binders targeting nipah-glycoprotein-g or calculated by the team for other targets.
 ### Determinism Note
