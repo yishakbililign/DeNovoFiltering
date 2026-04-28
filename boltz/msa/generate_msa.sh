@@ -18,7 +18,7 @@ if [ ! -f "query/query.fasta" ]; then
     exit 1
 fi
 docker run --rm \
-    -v $(pwd)/db:/db \
+    -v $(pwd)/query:/query \
     -v $(pwd)/tmp:/tmp \
     ghcr.io/soedinglab/mmseqs2:latest \
     createdb /query/query.fasta /query/querydb
@@ -29,7 +29,7 @@ if [ ! -f "db/uniref100" ]; then
     exit 1
 fi
 docker run --rm \
-    -v $(pwd)/work \
+    -v $(pwd):/work \
     ghcr.io/soedinglab/mmseqs2:latest \
     search /work/query/querydb /work/db/uniref100 /work/results /work/tmp
 
