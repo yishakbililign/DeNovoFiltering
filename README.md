@@ -1,5 +1,16 @@
 # BIOVIA-1-26
 
+## Authors
+
+- **Yishak Bililign** - [yishakbililign](https://github.com/yishakbililign)
+
+- **Luis Hernandez** - [lhmag89](https://github.com/lhmag89)
+
+- **Sheyda Nazarian** - [SheydaNazarian](https://github.com/SheydaNazarian)
+
+- **Natalia Rivera** - [nataliariverax](https://github.com/nataliariverax)
+
+
 ## Overview
 
 Final repository for MSSE Capstone project group BIOVIA-1-26.
@@ -51,11 +62,13 @@ root/
 
 ### Notebooks
 
-Notebooks used for EDA, statistical analysis, plotting, etc.
+Notebooks used for EDA, statistical analysis, & modeling:
 
 ```
 root/
 └── notebooks/
+    ├── binding/
+    └── expression/
 ```
 
 ### Scripts
@@ -72,31 +85,7 @@ root/
 
 ### Boltz
 
-Pipeline for generating structure predictions using [**Boltz2**](https://github.com/jwohlwend/boltz). 
-
-```
-root/
-└── boltz/
-    ├── config/ # Input configuration files
-    |   └── config_<id>.yaml     
-    ├── msa/ # Target MSA generation
-    |   ├── output/
-    |       └── <target>_msa.a3m
-    |   ├── query/
-    |       └── query.fasta
-    |   ├── build_db.sh
-    |   └── generate_msa.sh
-    ├── results/ # Boltz2 prediction results
-    |   ├── boltz_results_config_<id>
-    |       ├── predictions / config-<id>
-    |           ├── confidence_config_<id>_model_0.json
-    |           ├── config_<id>_model_0.cif
-    |           └── ...
-    |       └── ...
-    |   └── ...
-    ├── Dockerfile
-    └── run_boltz.sh   
-```
+Pipeline for generating structure predictions using [**Boltz2**](https://github.com/jwohlwend/boltz). See `boltz/README.md` for more details.
 
 ## Configuration
 
@@ -161,16 +150,6 @@ usage: analyze_structures.py [-h] --input DIR --output FILE [--source NAME] [--t
 ```bash
 python scripts/analyze_structures.py -i data/structures/nipah/ -o data/processed/nipah/nipah_structural_features.csv
 ```
-
-### Boltz2 Structure Prediction
-
-```bash
-usage: run_boltz.sh <config_file> <output_dir> [gpu]  
-```
-
-`boltz/run_boltz.sh` will run a Boltz2 prediction for a configuration `yaml` file and output the results to `output_dir`. Can optionally run on a GPU, if available, by specifiying the device. Requires `boltz-image` Docker container to be built (see: [Configuration](#configuration)). Example configuration files can be found in `boltz/config/` with respective outputs in `boltz/results/` (see: [Boltz](#boltz)).
-
-MSAs for the targets used in this project are available in `boltz/msa/output`, generated using [MMSeqs2](https://github.com/soedinglab/mmseqs2) with the [UniRef100 database](https://www.uniprot.org/uniref). These can be reproduced by first creating the search database using `build_db.sh` (**WARNING: Creating this database locally requires over 2TB of disk space**) followed by `generate_msa.sh`. Both require Docker to pull and run MMSeqs2 through the `ghcr.io/soedinglab/mmseqs2:latest` container.
 
 ### Compiling Boltz2 Prediction Results
 
