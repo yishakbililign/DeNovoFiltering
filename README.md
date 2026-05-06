@@ -13,11 +13,11 @@
 
 ## Overview
 
-Final repository for MSSE Capstone project group BIOVIA-1-26.
+This project is focused on analyzing and refining **filtering strategies for *de novo* protein binders** using model confidence metrics, structural interface descriptors, and sequence-based biophysical characterization with the goal of improving target and design class generalization. We explore filtering for both protein expression & target binding using open-source *de novo* design datasets from [**Proteinbase**](https://proteinbase.com/). We propose independent LDA scoring approaches for both filtering tasks, which together create a 6-fold improvement in binder success rate on a [new target dataset](https://proteinbase.com/collections/gem-x-adaptyv-rbx1-binder-design-competition-results) unincluded in model development: 
 
-This project aims to analyze and refine **filtering strategies for *de novo* protein binders** using confidence metrics & structural features of deep learning structure predictions.  
-
-This repository uses open-source *de novo* design datasets from [**Proteinbase**](https://proteinbase.com/). 
+<p align="center">
+<img src="figures/rbx1_demo.png" width="400">
+</p>
 
 ## Repository Map
 
@@ -42,12 +42,17 @@ Datasets & protein structures used for statistical analysis & modeling.
 root/
 └── data/
     ├── processed/
+    |   ├── full/
+    |       ├── full_binder_confidence_metrics.csv
+    |       ├── full_binder_dataset.csv
+    |       ├── full_binder_lda_scores.csv
+    |       └── full_binder_structural_features.csv
     |   ├── nipah/
     |       ├── nipah_binder_dataset.csv
     |       └── nipah_binder_structural_features.csv
-    |   └── full/
-    |       ├── full_binder_dataset.csv
-    |       └── full_binder_structural_features.csv
+    |   └── rbx1/
+    |       ├── rbx1_test_dataset.csv
+    |       └── rbx1_test_predictions.csv
     ├── structures/
     |   ├── nipah/
     |       ├── <id>_boltz2.cif
@@ -62,12 +67,15 @@ root/
 
 ### Notebooks
 
-Notebooks used for EDA, statistical analysis, & modeling:
+Notebooks used for EDA, statistical analysis, & modeling.
 
 ```
 root/
 └── notebooks/
     ├── binding/
+    |   ├── ANOVA.ipynb
+    |   ├── GAM.ipynb
+    |   └── Thresholding.ipynb        
     └── expression/
 ```
 
@@ -163,8 +171,10 @@ usage: read_boltz.py [-h] --input DIR --output FILE [--copy DIR]
 | `-o`, `--output` | str | ✅ | — | Output path for compiled CSV |
 | `-c`, `--copy` | str | ❌ | — | Directory to copy output CIF files |
 
-`scripts/read_boltz.py` can be used to compile & calculate confidence metrics for Boltz2 predictions. This uses code from the [Adaptyv Bio Nipah competition](https://github.com/adaptyvbio/nipah_ipsae_pipeline) for calculating ipSAE & LIS (see: `utils/ipsae.py`). Example results can be compiled to `data/processed/full/full_binder_confidence_metrics.csv` with the structures copied to `data/structures/full/` using the following command:
+`scripts/read_boltz.py` can be used to compile & calculate confidence metrics from Boltz2 predictions. This uses code from the [Adaptyv Bio Nipah competition](https://github.com/adaptyvbio/nipah_ipsae_pipeline) for calculating ipSAE & LIS (see: `utils/ipsae.py`). Example results can be compiled to `data/processed/full/full_binder_confidence_metrics.csv` with the structures copied to `data/structures/full/` using the following command:
 
 ```bash
 python scripts/read_boltz.py -i boltz/results -o data/processed/full/full_binder_confidence_metrics.csv -c data/structures/full/
 ```
+
+Full results for the Boltz2 predictions used in this project can be accessed [here](https://zenodo.org/records/20044025).

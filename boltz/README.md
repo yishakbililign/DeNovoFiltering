@@ -1,6 +1,6 @@
 # Boltz Prediction Pipeline
 
-Pipeline for generating structure predictions using [**Boltz2**](https://github.com/jwohlwend/boltz).
+Pipeline for generating structure predictions using [**Boltz2**](https://github.com/jwohlwend/boltz). Full results for the Boltz2 predictions used in this project can be accessed [here](https://zenodo.org/records/20044025).
 
 ## Directory Map
 
