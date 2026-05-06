@@ -58,8 +58,7 @@ root/
     |       ├── <id>_boltz2.cif
     |       └── <id>_esmfold.cif
     |   └── full/
-    |       ├── <id>_boltz2.cif
-    |       └── <id>_esmfold.cif
+    |       └── <id>_boltz2.cif
     ├── proteinbase_collection_full_28_01_2026.csv
     ├── proteinbase_collection_nipah-binder-competition-results.csv
     └── target_sequences.csv
