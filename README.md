@@ -75,7 +75,7 @@ root/
     |   ├── ANOVA.ipynb
     |   ├── GAM.ipynb
     |   ├── Thresholding.ipynb
-    |   ├── Full_binder_LDA_Analysis.ipynb
+    |   ├── Full_Binder_LDA_Analysis.ipynb
     |   └── Nipah_Binder_LDA_Analysis.ipynb            
     └── expression/
 ```
