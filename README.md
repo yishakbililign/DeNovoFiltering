@@ -1,4 +1,6 @@
-# De Novo Filtering
+<p align="center">
+<img src="figures/banner.png" width="830">
+</p>
 
 ## Authors
 
