@@ -1,4 +1,4 @@
-# BIOVIA-1-26
+# De Novo Filtering
 
 ## Authors
 
